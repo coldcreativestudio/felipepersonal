@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe Almeida | Especialista em Hipertrofia e Emagrecimento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030303;
+            --surface-color: rgba(255, 255, 255, 0.02);
+            --surface-border: rgba(255, 255, 255, 0.05);
+            --primary: #FF3B00;
+            --primary-glow: rgba(255, 59, 0, 0.3);
+            --secondary: #ff1100;
+            --text-main: #FFFFFF;
+            --text-muted: #8A8A8E;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --easing: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        .ambient-light {
+            position: fixed;
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
+            top: -20%;
+            left: -10%;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: breathe 12s infinite alternate var(--easing);
+        }
+
+        .ambient-light-2 {
+            position: fixed;
+            width: 60vw;
+            height: 60vh;
+            background: radial-gradient(circle, rgba(255, 17, 0, 0.1) 0%, transparent 60%);
+            bottom: -20%;
+            right: -10%;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+            100% { transform: scale(1.1) translate(5%, 5%); opacity: 0.5; }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-primary-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 1.125rem;
+            font-weight: 300;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.5s var(--easing);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(3, 3, 3, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: all 0.4s var(--easing);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.4);
+            background: #22c35e;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #f0f0f0;
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--surface-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface-color);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- LAYOUT UTILS --- */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            max-width: 700px;
+            margin-inline: auto;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- SCROLL REVEAL UTILS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s var(--easing);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 6rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3.5rem, 7vw, 5.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            height: 700px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid var(--surface-border);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            transition: transform 0.1s;
+            will-change: transform;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            background-color: #111; 
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 40px;
+            left: -30px;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transform: translateZ(50px);
+        }
+
+        .hero-badge-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 59, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .hero-badge-text h4 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .hero-badge-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           METODOLOGIA / SERVIÇOS
+           ========================================================================== */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .method-card {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            transition: all 0.4s var(--easing);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .method-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(255, 59, 0, 0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .method-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 59, 0, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .method-card:hover::before {
+            opacity: 1;
+        }
+
+        .method-icon {
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .method-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .method-card p {
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           RESULTADOS (ANTES/DEPOIS)
+           ========================================================================== */
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .results-info h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .results-gallery {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding-bottom: 2rem;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .results-gallery::-webkit-scrollbar {
+            display: none;
+        }
+
+        .result-item {
+            flex: 0 0 400px;
+            scroll-snap-align: start;
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border: 1px solid var(--surface-border);
+            cursor: ew-resize;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #1a1a1a;
+        }
+
+        .result-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 3rem 2rem 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .result-meta h4 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-meta span {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .result-time {
+            font-size: 0.875rem;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 100px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ==========================================================================
+           DEPOIMENTOS (SOCIAL PROOF)
+           ========================================================================== */
+        .testimonials {
+            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%);
+            border-top: 1px solid var(--surface-border);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--surface-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quote-icon {
+            color: var(--surface-border);
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-size: 1.125rem;
+            font-style: italic;
+            flex-grow: 1;
+            color: #e0e0e0;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #333;
+            object-fit: cover;
+        }
+
+        .author-info h5 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 0.1rem;
+        }
+
+        .author-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           CTA FINAL (CONTATO)
+           ========================================================================== */
+        .cta-section {
+            text-align: center;
+            padding: 10rem 5%;
+            position: relative;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            line-height: 1;
+        }
+
+        .cta-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid var(--surface-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .cold-creative {
+            font-weight: 900;
+            background: linear-gradient(135deg, #b25cff 0%, #7000ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           RESPONSIVIDADE
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid, .results-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-image-wrapper {
+                height: 500px;
+                order: -1;
+            }
+
+            .hero-badge {
+                left: 20px;
+                bottom: 20px;
+            }
+
+            .results-info {
+                text-align: center;
+            }
+            .results-info p {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            section {
+                padding: 5rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luzes de ambiente (Glassmorphism bg) -->
+    <div class="ambient-light"></div>
+    <div class="ambient-light-2"></div>
+
+    <!-- Navegação -->
+    <nav id="navbar">
+        <a href="#" class="logo">Felipe <span>Almeida</span></a>
+        <ul class="nav-links">
+            <li><a href="#metodo">Especialidade</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+        <a href="#contato" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Falar com Felipe</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="section-tag reveal">Personal Trainer</div>
+                <h1 class="reveal" style="transition-delay: 0.1s;">
+                    <span class="text-gradient">Construa o físico</span><br>
+                    <span class="text-primary-gradient">que impõe respeito.</span>
+                </h1>
+                <p class="reveal" style="transition-delay: 0.2s;">
+                    Especialista em hipertrofia e emagrecimento avançado. Sem atalhos, apenas ciência, biomecânica e resultados reais para quem leva o treino a sério.
+                </p>
+                <div class="hero-actions reveal" style="transition-delay: 0.3s;">
+                    <a href="#contato" class="btn btn-whatsapp">
+                        <!-- SVG WhatsApp Icon -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                        </svg>
+                        Iniciar Consultoria
+                    </a>
+                    <a href="#resultados" class="btn btn-outline">Ver Resultados</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper reveal" style="transition-delay: 0.4s;">
+                <div class="hero-image-container" id="hero-3d">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" alt="Felipe Almeida Personal" class="hero-image">
+                    
+                    <div class="hero-badge">
+                        <div class="hero-badge-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                        </div>
+                        <div class="hero-badge-text">
+                            <h4>+500</h4>
+                            <p>Físicos Transformados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodologia Section -->
+    <section id="metodo" class="container">
+        <div class="section-header reveal">
+            <div class="section-tag">A Ciência do Resultado</div>
+            <h2>O que diferencia meu trabalho.</h2>
+            <p>Sem achismos. Estratégias validadas e adaptadas para a sua rotina, genética e objetivo.</p>
+        </div>
+
+        <div class="method-grid">
+            <div class="method-card reveal">
+                <div class="method-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 18-4-4"/><path d="m10 22-4-4"/><path d="m14 14-4-4"/><path d="m18 10-4-4"/><path d="m22 6-4-4"/><path d="m6 18-4-4"/><path d="m10 14-4-4"/><path d="m14 10-4-4"/><path d="m18 6-4-4"/></svg>
+                </div>
+                <h3>Hipertrofia Máxima</h3>
+                <p>Periodização de treino desenhada para sobrecarga progressiva, garantindo que você ganhe volume muscular de forma limpa e constante.</p>
+            </div>
+            
+            <div class="method-card reveal" style="transition-delay: 0.1s;">
+                <div class="method-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3>Emagrecimento Acelerado</h3>
+                <p>Estratégia metabólica para oxidar gordura preservando massa magra. Sem dietas malucas, focando na recomposição corporal.</p>
+            </div>
+
+            <div class="method-card reveal" style="transition-delay: 0.2s;">
+                <div class="method-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </div>
+                <h3>Análise Biomecânica</h3>
+                <p>Correção de execução via vídeo para alunos online. Você vai aprender a ativar o músculo alvo sem destruir suas articulações.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados (Antes/Depois) Section -->
+    <section id="resultados" class="container">
+        <div class="results-container">
+            <div class="results-info reveal">
+                <div class="section-tag">A Prova Final</div>
+                <h2>Ações falam mais que palavras.</h2>
+                <p>Deslize para ver algumas das evoluções dos meus alunos. Homens e mulheres que decidiram mudar o padrão através do meu direcionamento.</p>
+                <br>
+                <div style="display: flex; gap: 10px; align-items: center; color: var(--primary); font-size: 0.9rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <span>Deslize para explorar</span>
+                </div>
+            </div>
+
+            <div class="results-gallery reveal" style="transition-delay: 0.2s;">
+                <div class="result-item">
+                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069&auto=format&fit=crop" alt="Antes e Depois Aluno 1" class="result-image">
+                    <div class="result-overlay">
+                        <div class="result-meta">
+                            <h4>Carlos Silva</h4>
+                            <span>Foco: Recomposição Corporal</span>
+                        </div>
+                        <div class="result-time">12 Semanas</div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop" alt="Antes e Depois Aluno 2" class="result-image">
+                    <div class="result-overlay">
+                        <div class="result-meta">
+                            <h4>Roberto Santos</h4>
+                            <span>Foco: Hipertrofia Pura</span>
+                        </div>
+                        <div class="result-time">6 Meses</div>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=2070&auto=format&fit=crop" alt="Antes e Depois Aluna 1" class="result-image">
+                    <div class="result-overlay">
+                        <div class="result-meta">
+                            <h4>Mariana Costa</h4>
+                            <span>Foco: Definição (Cutting)</span>
+                        </div>
+                        <div class="result-time">8 Semanas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section -->
+    <section id="depoimentos" class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>O que dizem sobre a metodologia</h2>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p class="testimonial-text">"Treinei por 3 anos sozinho e não tive os resultados que consegui em 4 meses com a consultoria do Felipe. A precisão no ajuste de volume e intensidade mudou o jogo para mim."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h5>Thiago Mendes</h5>
+                            <p>Aluno de Consultoria Online</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal" style="transition-delay: 0.1s;">
+                    <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p class="testimonial-text">"O diferencial do Felipe não é passar treino, é te ensinar a treinar. As correções biomecânicas salvaram meu ombro e finalmente consegui desenvolver peitoral."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h5>Lucas Andrade</h5>
+                            <p>Aluno Presencial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action (Contato) -->
+    <section id="contato" class="cta-section">
+        <div class="cta-glow"></div>
+        <div class="cta-content reveal">
+            <h2>Pronto para assumir o controle dos seus resultados?</h2>
+            <p style="margin-bottom: 3rem; font-size: 1.25rem;">As vagas para a consultoria são limitadas para garantir a qualidade do acompanhamento. Fale diretamente comigo no WhatsApp para analisarmos o seu caso.</p>
+            
+            <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-whatsapp" style="padding: 1.5rem 3rem; font-size: 1.1rem; border-radius: 100px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+                Quero Transformar meu Físico
+            </a>
+            <p style="margin-top: 1.5rem; font-size: 0.875rem; opacity: 0.6;">Você será redirecionado para falar diretamente comigo.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <strong>Felipe Almeida</strong> &copy; 2026. Todos os direitos reservados.
+        </div>
+        <div>
+            Desenvolvido por <span class="cold-creative">COLD CREATIVE STUDIO</span>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scrolled Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Efeito 3D sutil na imagem do Hero ao mover o mouse
+        const heroContainer = document.getElementById('hero-3d');
+        
+        if (window.matchMedia("(hover: hover)").matches) {
+            document.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+                heroContainer.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            document.addEventListener('mouseleave', () => {
+                heroContainer.style.transform = `perspective(1000px) rotateY(-5deg) rotateX(2deg)`;
+            });
+        }
+
+        // Scroll Reveal Animations
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        setTimeout(reveal, 100);
+
+        // Smooth Scroll para os links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    const navbarHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
